@@ -62,10 +62,10 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "shortcutName": "Super Hero File Manager",
-      "artifactName": "Super-Hero-File-Manager-Setup.${ext}"
+      "artifactName": "Super-Hero-File-Manager-Setup-${version}.${ext}"
     },
     "portable": {
-      "artifactName": "Super-Hero-File-Manager.exe"
+      "artifactName": "Super-Hero-File-Manager-${version}.${ext}"
     }
   }
 }

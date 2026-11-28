@@ -38,7 +38,7 @@ jobs:
         with:
           name: windows-installer
           path: |
-            dist/Super-Hero-File-Manager-Setup.exe
+            dist/*-Setup-*.exe
             dist/latest*.yml
           if-no-files-found: error
 

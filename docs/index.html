@@ -218,7 +218,7 @@
       </nav>
       <div class="end">
         <a class="btn ghost" href="view.html">VOICE VIEW</a>
-        <a class="btn" href="https://github.com/ktsoaela/super-hero-file-manager/releases/latest/download/Super-Hero-File-Manager-Setup.exe">DOWNLOAD</a>
+        <a class="btn" data-dl-win href="https://github.com/ktsoaela/super-hero-file-manager/releases/latest">DOWNLOAD</a>
       </div>
     </div>
   </header>
@@ -230,7 +230,7 @@
         <h1>The folder, <span>largest first.</span></h1>
         <p class="sub">Super Hero File Manager stacks a folder by size. Walk it, preview a file without leaving, find a name, and copy onto a volume.</p>
         <div class="hero-actions">
-          <a class="btn" href="https://github.com/ktsoaela/super-hero-file-manager/releases/latest/download/Super-Hero-File-Manager-Setup.exe">DOWNLOAD FOR WINDOWS</a>
+          <a class="btn" data-dl-win href="https://github.com/ktsoaela/super-hero-file-manager/releases/latest">DOWNLOAD FOR WINDOWS</a>
           <a class="btn ghost" href="view.html">VOICE VIEW</a>
         </div>
       </div>
@@ -292,8 +292,8 @@
     <section id="run">
       <div class="wrap run">
         <h2>Download it</h2>
-        <p class="lead">Windows 10 or later. The file is Super-Hero-File-Manager-Setup.exe. It opens your real folders. No Node.js install.</p>
-        <p class="hero-actions"><a class="btn" href="https://github.com/ktsoaela/super-hero-file-manager/releases/latest/download/Super-Hero-File-Manager-Setup.exe">DOWNLOAD FOR WINDOWS</a></p>
+        <p class="lead">Windows 10 or later. The installer is <span id="dl-win-name">Super-Hero-File-Manager-Setup.exe</span>. It opens your real folders. No Node.js install.</p>
+        <p class="hero-actions"><a class="btn" data-dl-win href="https://github.com/ktsoaela/super-hero-file-manager/releases/latest">DOWNLOAD FOR WINDOWS</a></p>
         <p class="fine">FROM SOURCE: NPM INSTALL, THEN NPM RUN DEV. THE WINDOW LOADS HTTP://LOCALHOST:3123.</p>
       </div>
     </section>
@@ -303,5 +303,32 @@
     <span>SUPER HERO FILE MANAGER. A FILE MANAGER BY KHOTSO TSOAELA.</span>
     <a href="https://github.com/ktsoaela/super-hero-file-manager">VIEW ON GITHUB</a>
   </footer>
+  <script>
+    (function () {
+      fetch('https://api.github.com/repos/ktsoaela/super-hero-file-manager/releases/latest', {
+        headers: { Accept: 'application/vnd.github+json' }
+      })
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+        .then(function (data) {
+          var assets = data.assets || [];
+          var setup = null;
+          for (var i = 0; i < assets.length; i++) {
+            var name = String(assets[i].name || '').toLowerCase();
+            if (name.indexOf('setup') !== -1 && name.endsWith('.exe')) {
+              setup = assets[i];
+              break;
+            }
+          }
+          if (!setup || !setup.browser_download_url) return;
+          var links = document.querySelectorAll('[data-dl-win]');
+          for (var j = 0; j < links.length; j++) {
+            links[j].href = setup.browser_download_url;
+          }
+          var nameEl = document.getElementById('dl-win-name');
+          if (nameEl) nameEl.textContent = setup.name;
+        })
+        .catch(function () {});
+    })();
+  </script>
 </body>
 </html>
