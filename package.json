@@ -10,7 +10,9 @@
     "build": "next build",
     "start": "next build && electron .",
     "electron": "electron .",
-    "dist": "next build && electron-builder --win portable"
+    "dist": "next build && electron-builder --win nsis",
+    "dist:portable": "next build && electron-builder --win portable",
+    "build:win": "next build && electron-builder --win nsis"
   },
   "devDependencies": {
     "@react-three/fiber": "^9.8.2",
@@ -37,8 +39,30 @@
       { "from": "out", "to": "out" }
     ],
     "win": {
-      "target": ["portable"],
-      "icon": "build/icon.png"
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "forceCodeSigning": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Super Hero File Manager",
+      "artifactName": "Super-Hero-File-Manager-Setup-${version}.${ext}"
     },
     "portable": {
       "artifactName": "Super-Hero-File-Manager.exe"
